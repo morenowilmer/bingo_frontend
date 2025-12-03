@@ -1,0 +1,112 @@
+<div class="admin-root">
+  <div class="admin-panel">
+    <h1>Administrador</h1>
+    <p>Panel de administración — aquí puedes gestionar el Bingo.</p>
+
+    <section class="game-controls">
+      <h2>Administrar Juego</h2>
+      <div class="button-group">
+        <button 
+          class="btn btn-start" 
+          (click)="iniciarJuego()"
+          [disabled]="estadoJuego === 'running'"
+        >
+          Iniciar juego
+        </button>
+        <button 
+          class="btn btn-stop" 
+          (click)="detenerJuego()"
+          [disabled]="estadoJuego === 'stopped'"
+        >
+          Detener
+        </button>
+        <button 
+          class="btn btn-continuar" 
+          (click)="continuarJuego()"
+          [disabled]="estadoJuego === 'running'"
+        >
+          Continuar juego
+        </button>
+      </div>
+      <p class="status-label">
+        Estado: <span [ngClass]="estadoJuego === 'running' ? 'status-active' : 'status-inactive'">
+          {{ estadoJuego === 'running' ? 'En ejecución' : 'Detenido' }}
+        </span>
+      </p>
+    </section>
+
+    <section class="connected-users">
+      <h2>Usuarios Conectados</h2>
+      <div class="users-table-wrapper">
+        <table *ngIf="usuarios.length > 0" class="users-table">
+          <thead>
+            <tr>
+              <th>ID Usuario</th>
+              <th>Nombre</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let usuario of usuarios">
+              <td class="usuario-id">{{ usuario.idUsuario }}</td>
+              <td class="usuario-nombre">{{ usuario.nombre }}</td>
+            </tr>
+            <tr *ngIf="usuarios.length === 0" class="empty-row">
+              <td colspan="2">No hay usuarios conectados</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="users-count">
+        Total de usuarios: <strong>{{ usuarios.length }}</strong>
+      </div>
+    </section>
+
+    <nav class="admin-nav">
+      <a routerLink="/">Inicio</a>
+      <a routerLink="/admin">Admin</a>
+    </nav>
+  </div>
+  
+  <div class="juego-panel">
+    <section class="juego">
+      <h2>Juego</h2>
+      <div class="balotas">
+        <div class="balota balota-letra">
+          <div class="balota-label">Letra</div>
+          <div class="balota-value">{{ itemSorteado?.letra === '' ? '-' : itemSorteado?.letra }}</div>
+        </div>
+        <div class="balota balota-valor">
+          <div class="balota-label">Número</div>
+          <div class="balota-value">{{ itemSorteado?.valor === 0 ? '-' : itemSorteado?.valor }}</div>
+        </div>
+      </div>
+    
+      <section class="tablero-juego" *ngIf="tableroCompleto">
+        <h3>Tablero</h3>
+        <div class="tabla-wrapper">
+          <table class="tabla-bingo">
+            <thead>
+              <tr>
+                <th>B</th>
+                <th>I</th>
+                <th>N</th>
+                <th>G</th>
+                <th>O</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let _ of tableroCompleto.columnaB; let row = index">
+                <td [class.marcado]="tableroCompleto.columnaB[row]?.marcado">{{ tableroCompleto.columnaB[row]?.valor }}</td>
+                <td [class.marcado]="tableroCompleto.columnaI[row]?.marcado">{{ tableroCompleto.columnaI[row]?.valor }}</td>
+                <td [class.marcado]="tableroCompleto.columnaN[row]?.marcado">{{ tableroCompleto.columnaN[row]?.valor }}</td>
+                <td [class.marcado]="tableroCompleto.columnaG[row]?.marcado">{{ tableroCompleto.columnaG[row]?.valor }}</td>
+                <td [class.marcado]="tableroCompleto.columnaO[row]?.marcado">{{ tableroCompleto.columnaO[row]?.valor }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+  </div>
+</div>

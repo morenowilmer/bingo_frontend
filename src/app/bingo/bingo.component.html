@@ -1,0 +1,103 @@
+<div *ngIf="!usuarioInicioSesion" class="modal-overlay">
+  <div class="modal-content">
+    <h2>Bienvenido al mejor juego de Bingo</h2>
+    <p>Por favor, ingresa tu nombre para comenzar:</p>
+    
+    <form (ngSubmit)="guardarNombreUsuario()" class="name-form">
+      <input 
+        type="text" 
+        [(ngModel)]="nombreUsuario"
+        name="nombreUsuario"
+        placeholder="Ingresa tu nombre"
+        class="name-input"
+        required
+      />
+      <button type="submit" class="submit-btn">Comenzar</button>
+    </form>
+
+    <div *ngIf="errorNombreUsuario" class="error-message">{{ errorNombreUsuario }}</div>
+  </div>
+</div>
+
+<section class="bingo-root" *ngIf="usuarioInicioSesion">
+  <div class="bingo-card">
+    <div class="user-info">
+      <span class="user-name">{{ getNombreUsuario() }}</span>
+    </div>
+
+    <h1>{{ title }}</h1>
+
+    <div *ngIf="loading">Cargando tablero...</div>
+    <div *ngIf="error" class="error">{{ error }}</div>
+
+    <table *ngIf="tablero" class="bingo-table">
+      <thead>
+        <tr>
+          <th>B</th>
+          <th>I</th>
+          <th>N</th>
+          <th>G</th>
+          <th>O</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let r of rows">
+          <td [class.marcado]="tablero.columnaB[r]?.marcado">{{ tablero.columnaB[r]?.valor }}</td>
+          <td [class.marcado]="tablero.columnaI[r]?.marcado">{{ tablero.columnaI[r]?.valor }}</td>
+          <td [class.marcado]="tablero.columnaN[r]?.marcado">{{ tablero.columnaN[r]?.valor }}</td>
+          <td [class.marcado]="tablero.columnaG[r]?.marcado">{{ tablero.columnaG[r]?.valor }}</td>
+          <td [class.marcado]="tablero.columnaO[r]?.marcado">{{ tablero.columnaO[r]?.valor }}</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="status-label">
+        Estado: <span [ngClass]="estadoJuego === 'En curso' ? 'status-active' : 'status-inactive'">
+          {{ estadoJuego }}
+        </span>
+      </p>
+
+    <button class="start-btn" (click)="cargarTablero()">Cambiar tablero</button>
+  </div>
+  
+  <div class="juego-panel">
+    <section class="juego">
+      <h2>Juego</h2>
+      <div class="balotas">
+        <div class="balota balota-letra">
+          <div class="balota-label">Letra</div>
+          <div class="balota-value">{{ itemSorteado?.letra === '' ? '-' : itemSorteado?.letra }}</div>
+        </div>
+        <div class="balota balota-valor">
+          <div class="balota-label">Número</div>
+          <div class="balota-value">{{ itemSorteado?.valor === 0 ? '-' : itemSorteado?.valor }}</div>
+        </div>
+      </div>
+
+      <section class="tablero-juego" *ngIf="tableroCompleto">
+        <h3>Tablero</h3>
+        <div class="tabla-wrapper">
+          <table class="tabla-bingo">
+            <thead>
+              <tr>
+                <th>B</th>
+                <th>I</th>
+                <th>N</th>
+                <th>G</th>
+                <th>O</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let _ of tableroCompleto.columnaB; let row = index">
+                <td [class.marcado]="tableroCompleto.columnaB[row]?.marcado">{{ tableroCompleto.columnaB[row]?.valor }}</td>
+                <td [class.marcado]="tableroCompleto.columnaI[row]?.marcado">{{ tableroCompleto.columnaI[row]?.valor }}</td>
+                <td [class.marcado]="tableroCompleto.columnaN[row]?.marcado">{{ tableroCompleto.columnaN[row]?.valor }}</td>
+                <td [class.marcado]="tableroCompleto.columnaG[row]?.marcado">{{ tableroCompleto.columnaG[row]?.valor }}</td>
+                <td [class.marcado]="tableroCompleto.columnaO[row]?.marcado">{{ tableroCompleto.columnaO[row]?.valor }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+  </div>
+</section>
