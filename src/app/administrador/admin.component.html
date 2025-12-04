@@ -30,7 +30,7 @@
       </div>
       <p class="status-label">
         Estado: <span [ngClass]="estadoJuego === 'running' ? 'status-active' : 'status-inactive'">
-          {{ estadoJuego === 'running' ? 'En ejecución' : 'Detenido' }}
+          {{ estadoJuego === 'running' ? 'En ejecución' : 'Pausado' }}
         </span>
       </p>
     </section>
@@ -61,11 +61,6 @@
         Total de usuarios: <strong>{{ usuarios.length }}</strong>
       </div>
     </section>
-
-    <nav class="admin-nav">
-      <a routerLink="/">Inicio</a>
-      <a routerLink="/admin">Admin</a>
-    </nav>
   </div>
   
   <div class="juego-panel">

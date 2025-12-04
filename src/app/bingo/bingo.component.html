@@ -56,7 +56,7 @@
         </span>
       </p>
 
-    <button class="start-btn" (click)="cargarTablero()">Cambiar tablero</button>
+    <button class="start-btn" (click)="cargarTablero()" [disabled]="estadoJuego === 'En curso'">Cambiar tablero</button>
   </div>
   
   <div class="juego-panel">
